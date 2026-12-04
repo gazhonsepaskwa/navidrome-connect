@@ -1,0 +1,5 @@
+/navidrome-connect
+/*.db
+/*.db-shm
+/*.db-wal
+/.env

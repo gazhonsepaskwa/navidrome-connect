@@ -1,0 +1,14 @@
+services:
+  connect:
+    build: .
+    environment:
+      NAVIDROME_URL: ${NAVIDROME_URL:?Set NAVIDROME_URL to the Navidrome server reachable from this container}
+      CONNECT_BASE_PATH: ${CONNECT_BASE_PATH:-/connect}
+    ports:
+      - "127.0.0.1:${CONNECT_PORT:-4534}:4534"
+    volumes:
+      - connect-data:/data
+    restart: unless-stopped
+
+volumes:
+  connect-data:
